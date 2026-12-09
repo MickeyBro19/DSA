@@ -1,13 +1,14 @@
 class Solution {
     public boolean canConstruct(String ransomNote, String magazine) {
-        int[] count = new int[26];
-        for (char c : magazine.toCharArray()) {
-            count[c - 'a']++;
+        if (ransomNote.length() > magazine.length()) {
+            return false;
         }
-        for (char c : ransomNote.toCharArray()) {
-            if (count[c - 'a'] == 0)
-                return false;
-            count[c - 'a']--;
+
+        Map<Character, Integer> count = new HashMap<>();
+        magazine.chars().forEach(c -> count.merge((char) c, 1, Integer::sum));
+        for(char c:ransomNote.toCharArray()){
+            if(count.getOrDefault(c,0)==0) return false;
+            count.put(c,count.getOrDefault(c,0)-1);
         }
         return true;
     }
