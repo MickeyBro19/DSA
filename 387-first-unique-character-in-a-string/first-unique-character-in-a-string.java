@@ -1,12 +1,14 @@
+import java.util.HashMap;
+import java.util.Map;
+
 class Solution {
     public int firstUniqChar(String s) {
-        HashMap<Character,Integer> map=new HashMap<>();
-        char[] chars=s.toCharArray();
-        for(char n :chars){
-            map.put(n, map.getOrDefault(n, 0) + 1);
-        }
-        for(int i=0;i<s.length();i++){
-            if(map.get(chars[i])==1) return i;
+        Map<Character, Integer> map = new HashMap<>();
+
+        s.chars().forEach(c -> map.merge((char) c, 1, Integer::sum));
+        for (int i = 0; i < s.length(); i++) {
+            if (map.get(s.charAt(i)) == 1)
+                return i;
         }
         return -1;
     }
