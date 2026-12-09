@@ -1,14 +1,15 @@
 class Solution {
     public int maxNumberOfBalloons(String text) {
-        char[] ch=text.toCharArray();
-        Map<Character,Integer> count=new HashMap<>();
-        text.chars().forEach(c->count.merge((char) c,1,Integer::sum));
-        int b=count.getOrDefault('b',0);
-        int a=count.getOrDefault('a',0);
-        int l=count.getOrDefault('l',0)/2;
-        int o=count.getOrDefault('o',0)/2;
-        int n=count.getOrDefault('n',0);
-        
-        return Math.min(b, Math.min(a, Math.min(l, Math.min(o, n))));
+        int[] arr = new int[5];
+        for (char c : text.toCharArray()) {
+            if (c == 'b') arr[0]++;
+            else if (c == 'a') arr[1]++;
+            else if (c == 'l') arr[2]++;
+            else if (c == 'o') arr[3]++;
+            else if (c == 'n') arr[4]++;
+        }
+        arr[2]/=2;
+        arr[3]/=2;
+        return Math.min(arr[0],Math.min(arr[1],Math.min(arr[2],Math.min(arr[3],arr[4]))));
     }
 }
